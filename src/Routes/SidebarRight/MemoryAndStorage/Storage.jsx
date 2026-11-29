@@ -72,55 +72,56 @@ const Storage = ({ storage }) => {
   const data = adaptedData({ free, used, freeH, usedH });
 
   return (
-     <Collapsible title="Storage">
-    <StorageStyle data-testid="storage-section">
-      
-      <Metrics>
-        <PieContainer data-testid="storage-pie">
-          <ResponsivePie
-            data={data}
-            margin={{ top: 0, right: 0, bottom: 0, left: 0 }}
-            innerRadius={0.75}
-            padAngle={0.7}
-            cornerRadius={0}
-            valueFormat={prettyBytes}
-            borderWidth={0}
-            enableRadialLabels={false}
-            enableSlicesLabels={false}
-            animate
-            motionStiffness={90}
-            motionDamping={15}
-            colors={[COLOR_STORAGE.FREE, COLOR_STORAGE.USED]}
-            legends={[]}
-            enableArcLabels={false}
-          />
-        </PieContainer>
-        <BoxesContainer>
-          <MetricContainer data-testid="storage-total">
-            <MetricHeader>Total Capacity</MetricHeader>
-            <MetricValue data-testid="storage-total-value">{sizeH}</MetricValue>
-          </MetricContainer>
+    <Collapsible title="Storage" dataTestId="collapsible-storage-section">
+      <StorageStyle data-testid="storage-section">
+        <Metrics>
+          <PieContainer data-testid="storage-pie">
+            <ResponsivePie
+              data={data}
+              margin={{ top: 0, right: 0, bottom: 0, left: 0 }}
+              innerRadius={0.75}
+              padAngle={0.7}
+              cornerRadius={0}
+              valueFormat={prettyBytes}
+              borderWidth={0}
+              enableRadialLabels={false}
+              enableSlicesLabels={false}
+              animate
+              motionStiffness={90}
+              motionDamping={15}
+              colors={[COLOR_STORAGE.FREE, COLOR_STORAGE.USED]}
+              legends={[]}
+              enableArcLabels={false}
+            />
+          </PieContainer>
+          <BoxesContainer>
+            <MetricContainer data-testid="storage-total">
+              <MetricHeader>Total Capacity</MetricHeader>
+              <MetricValue data-testid="storage-total-value">
+                {sizeH}
+              </MetricValue>
+            </MetricContainer>
 
-          <MetricContainer
-            data-testid="storage-free"
-            style={{ borderColor: COLOR_STORAGE.FREE }}>
-            <MetricHeader>Free</MetricHeader>
-            <MetricValue data-testid="storage-free-value">
-              {freeH} ({freeP}%)
-            </MetricValue>
-          </MetricContainer>
+            <MetricContainer
+              data-testid="storage-free"
+              style={{ borderColor: COLOR_STORAGE.FREE }}>
+              <MetricHeader>Free</MetricHeader>
+              <MetricValue data-testid="storage-free-value">
+                {freeH} ({freeP}%)
+              </MetricValue>
+            </MetricContainer>
 
-          <MetricContainer
-            data-testid="storage-used"
-            style={{ borderColor: COLOR_STORAGE.USED }}>
-            <MetricHeader>Used</MetricHeader>
-            <MetricValue data-testid="storage-used-value">
-              {usedH} ({(usedP * 100).toFixed(2)}%)
-            </MetricValue>
-          </MetricContainer>
-        </BoxesContainer>
-      </Metrics>
-    </StorageStyle>
+            <MetricContainer
+              data-testid="storage-used"
+              style={{ borderColor: COLOR_STORAGE.USED }}>
+              <MetricHeader>Used</MetricHeader>
+              <MetricValue data-testid="storage-used-value">
+                {usedH} ({(usedP * 100).toFixed(2)}%)
+              </MetricValue>
+            </MetricContainer>
+          </BoxesContainer>
+        </Metrics>
+      </StorageStyle>
     </Collapsible>
   );
 };

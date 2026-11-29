@@ -46,12 +46,18 @@ Form.Divider = DividerWrapper;
 Form.Item.propTypes = AntdForm.Item.propTypes;
 Form.Divider.propTypes = AntdDivider.propTypes;
 
+const CollapsibleHeader = styled.span`
+  cursor: pointer;
+  user-select: none;
+`;
+
 const Collapsible = ({
   title,
   children,
   defaultExpanded = false,
   expanded,
   onChange,
+  dataTestId,
 }) => {
   const [internalExpanded, toggleInternal] = useReducer(
     state => !state,
@@ -70,15 +76,23 @@ const Collapsible = ({
     }
   };
 
+  const handleHeaderClick = e => {
+    // Let interactive elements inside the title (e.g. help links) work without toggling
+    if (e.target.closest('a, button')) return;
+    handleToggle();
+  };
+
   return (
     <>
       <DividerWrapper>
-        {title}{' '}
-        {isExpanded ? (
-          <CaretDownOutlined onClick={handleToggle} />
-        ) : (
-          <CaretRightOutlined onClick={handleToggle} />
-        )}
+        <CollapsibleHeader
+          data-testid={dataTestId}
+          role="button"
+          tabIndex={0}
+          aria-expanded={isExpanded}
+          onClick={handleHeaderClick}>
+          {title} {isExpanded ? <CaretDownOutlined /> : <CaretRightOutlined />}
+        </CollapsibleHeader>
       </DividerWrapper>
       <div style={{ display: isExpanded ? 'unset' : 'none' }}>{children}</div>
     </>
@@ -92,6 +106,7 @@ Collapsible.propTypes = {
   defaultExpanded: PropTypes.bool,
   expanded: PropTypes.bool,
   onChange: PropTypes.func,
+  dataTestId: PropTypes.string,
 };
 
 Form.Collapsible = Collapsible;
