@@ -73,10 +73,10 @@ const Storage = ({ storage }) => {
 
   return (
      <Collapsible title="Storage">
-    <StorageStyle>
+    <StorageStyle data-testid="storage-section">
       
       <Metrics>
-        <PieContainer>
+        <PieContainer data-testid="storage-pie">
           <ResponsivePie
             data={data}
             margin={{ top: 0, right: 0, bottom: 0, left: 0 }}
@@ -96,21 +96,25 @@ const Storage = ({ storage }) => {
           />
         </PieContainer>
         <BoxesContainer>
-          <MetricContainer>
+          <MetricContainer data-testid="storage-total">
             <MetricHeader>Total Capacity</MetricHeader>
-            <MetricValue>{sizeH}</MetricValue>
+            <MetricValue data-testid="storage-total-value">{sizeH}</MetricValue>
           </MetricContainer>
 
-          <MetricContainer style={{ borderColor: COLOR_STORAGE.FREE }}>
+          <MetricContainer
+            data-testid="storage-free"
+            style={{ borderColor: COLOR_STORAGE.FREE }}>
             <MetricHeader>Free</MetricHeader>
-            <MetricValue>
+            <MetricValue data-testid="storage-free-value">
               {freeH} ({freeP}%)
             </MetricValue>
           </MetricContainer>
 
-          <MetricContainer style={{ borderColor: COLOR_STORAGE.USED }}>
+          <MetricContainer
+            data-testid="storage-used"
+            style={{ borderColor: COLOR_STORAGE.USED }}>
             <MetricHeader>Used</MetricHeader>
-            <MetricValue>
+            <MetricValue data-testid="storage-used-value">
               {usedH} ({(usedP * 100).toFixed(2)}%)
             </MetricValue>
           </MetricContainer>

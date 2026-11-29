@@ -33,6 +33,7 @@ const typeName = {
 };
 
 const BarChartLayerContext = React.createContext({
+  testIdPrefix: 'chart',
   highlightedBars: '',
   fillBar: [],
   setTooltipData: () => {},
@@ -48,15 +49,14 @@ const sumTotalByProperty = (dataArray, sameProp) =>
   );
 
 // eslint-disable-next-line react/prop-types
-const Tooltip = ({ dataTip }) => {
+const Tooltip = ({ dataTip, testIdPrefix }) => {
   // eslint-disable-next-line react/prop-types
   const { text, x, y, color } = dataTip;
   // eslint-disable-next-line react/prop-types
 
   return (
     <div
-      // eslint-disable-next-line react/prop-types
-
+      data-testid={`${testIdPrefix}-tooltip`}
       style={{
         zIndex: 10,
         pointerEvents: 'none',
@@ -74,6 +74,7 @@ const Tooltip = ({ dataTip }) => {
         borderRadius: '10px',
       }}>
       <div
+        data-testid={`${testIdPrefix}-tooltip-color`}
         style={{
           width: '20px',
           height: '20px',
@@ -82,7 +83,7 @@ const Tooltip = ({ dataTip }) => {
           margin: '5px',
         }}
       />
-      {text}
+      <span data-testid={`${testIdPrefix}-tooltip-text`}>{text}</span>
     </div>
   );
 };
@@ -114,6 +115,7 @@ const BarChartLayer = React.memo(
   ({
     bars,
     rest,
+    testIdPrefix,
     highlightedBars,
     fillBar,
     setTooltipData,
@@ -141,15 +143,23 @@ const BarChartLayer = React.memo(
         <text
           key={`textNode${barsView.index}`}
           transform={`translate(${rest.width - 200},${rest.height / 2}) rotate(-90)`}
-          style={{ fontSize: '17px' }}>
+          style={{ fontSize: '17px' }}
+          data-testid={`${testIdPrefix}-nodes-label`}>
           Nodes
         </text>
-        <g key={`gNode${barsView.index}`}>
+        <g key={`gNode${barsView.index}`} data-testid={`${testIdPrefix}-bars`}>
           {barsView.map(
             bar =>
               bar.data.value && (
-                <g transform={`translate(${bar.x},${bar.y})`} key={bar.key}>
+                <g
+                  transform={`translate(${bar.x},${bar.y})`}
+                  key={bar.key}
+                  data-testid={`${testIdPrefix}-bar-${bar.data.indexValue}-${bar.data.id}`}
+                  data-node={bar.data.indexValue}
+                  data-key={bar.data.id}
+                  data-value={bar.data.value}>
                   <rect
+                    data-testid={`${testIdPrefix}-bar-rect-${bar.data.indexValue}-${bar.data.id}`}
                     width={bar.width - 2}
                     height={bar.height}
                     fill={getColorMatchId(fillBar, bar.data.id, bar.color)}
@@ -172,6 +182,7 @@ const BarChartLayer = React.memo(
                   />
 
                   <text
+                    data-testid={`${testIdPrefix}-bar-value-${bar.data.indexValue}-${bar.data.id}`}
                     x={bar.width / 2}
                     y={bar.height / 2}
                     textAnchor="middle"
@@ -195,11 +206,13 @@ const BarChartLayer = React.memo(
         </g>
         <g
           key={`geNode${barsView.index}`}
+          data-testid={`${testIdPrefix}-legend`}
           transform={`translate(-70,${rest.innerHeight + 60})`}>
           {legendItems.map((bar, index) => (
             <g
               transform={`translate(${(index % 5) * 270}, ${Math.floor(index / 5) * 50})`}
               key={bar.data.id}
+              data-testid={`${testIdPrefix}-legend-item-${bar.data.id}`}
               onMouseEnter={e => {
                 handleLegendMouseEnter(bar.data.id);
                 setTooltipData({
@@ -220,6 +233,7 @@ const BarChartLayer = React.memo(
                 handleLegendMouseLeave();
               }}>
               <rect
+                data-testid={`${testIdPrefix}-legend-color-${bar.data.id}`}
                 x="0"
                 y="5"
                 rx="5"
@@ -230,12 +244,16 @@ const BarChartLayer = React.memo(
                 height="30"
               />
               <text
+                data-testid={`${testIdPrefix}-legend-label-${bar.data.id}`}
                 textAnchor="start"
                 x="35"
                 y="22"
                 style={{ fontSize: '12px' }}>
                 {bar.data.id} :{' '}
-                <tspan fill="blue" fontWeight="bold">
+                <tspan
+                  fill="blue"
+                  fontWeight="bold"
+                  data-testid={`${testIdPrefix}-legend-total-${bar.data.id}`}>
                   {parseFloat(
                     sumTotalByProperty(barsView, bar.data.id)
                   ).toFixed(2)}
@@ -252,6 +270,7 @@ const BarChartLayer = React.memo(
 BarChartLayer.propTypes = {
   bars: PropTypes.arrayOf(PropTypes.object).isRequired,
   rest: PropTypes.object.isRequired,
+  testIdPrefix: PropTypes.string.isRequired,
   highlightedBars: PropTypes.oneOfType([PropTypes.string, PropTypes.array]),
   fillBar: PropTypes.arrayOf(PropTypes.object).isRequired,
   setTooltipData: PropTypes.func.isRequired,
@@ -266,6 +285,7 @@ BarChartLayer.defaultProps = {
 const CustomBarsLayer = ({ bars, ...rest }) => (
   <BarChartLayerContext.Consumer>
     {({
+      testIdPrefix,
       highlightedBars,
       fillBar,
       setTooltipData,
@@ -275,6 +295,7 @@ const CustomBarsLayer = ({ bars, ...rest }) => (
       <BarChartLayer
         bars={bars}
         rest={rest}
+        testIdPrefix={testIdPrefix}
         highlightedBars={highlightedBars}
         fillBar={fillBar}
         setTooltipData={setTooltipData}
@@ -291,6 +312,7 @@ CustomBarsLayer.propTypes = {
 
 const BarChartMonitors = ({ metric }) => {
   const { data, legend } = useMetric(metric);
+  const testIdPrefix = `${metric}-chart`;
 
   const {
     themePreferencesBar,
@@ -327,6 +349,7 @@ const BarChartMonitors = ({ metric }) => {
 
   const layerContextValue = useMemo(
     () => ({
+      testIdPrefix,
       highlightedBars,
       fillBar,
       setTooltipData,
@@ -334,6 +357,7 @@ const BarChartMonitors = ({ metric }) => {
       handleLegendMouseLeave,
     }),
     [
+      testIdPrefix,
       highlightedBars,
       fillBar,
       setTooltipData,
@@ -344,10 +368,13 @@ const BarChartMonitors = ({ metric }) => {
 
   return (
     <>
-      <Header onMouseEnter={() => setTooltipData(null)}>
+      <Header
+        data-testid={`${testIdPrefix}-header`}
+        onMouseEnter={() => setTooltipData(null)}>
         {typeName[metric]}
       </Header>
       <Container
+        data-testid={`${testIdPrefix}-container`}
         $height={rowPieData}
         onMouseLeave={() => setTooltipData(null)}
         onMouseOut={handleLegendMouseLeave}
@@ -397,17 +424,20 @@ const BarChartMonitors = ({ metric }) => {
           />
         </BarChartLayerContext.Provider>
 
-        {tooltipData && <Tooltip dataTip={tooltipData} />}
+        {tooltipData && (
+          <Tooltip dataTip={tooltipData} testIdPrefix={testIdPrefix} />
+        )}
       </Container>
       <Collapsible
         title="Total Resource Pie Chart"
         defaultExpanded
         onMouseEnter={() => setTooltipData(null)}>
-        <PieContainer>
+        <PieContainer data-testid={`${testIdPrefix}-pie`}>
           <BarChartTotalsPie
             pieData={pieData}
             defs={designBar}
             fill={fillBar}
+            testId={`${testIdPrefix}-pie-chart`}
           />
         </PieContainer>
       </Collapsible>
