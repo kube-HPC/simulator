@@ -1,4 +1,5 @@
 import React from 'react';
+import PropTypes from 'prop-types';
 import styled from 'styled-components';
 import BarChartMonitors from './BarChartMonitors.react';
 
@@ -16,5 +17,9 @@ const CpuBarChartMonitors = ({metric}) => (
 </ContainerCPU>
 
 );
+
+CpuBarChartMonitors.propTypes = {
+  metric: PropTypes.string.isRequired,
+};
 
 export default CpuBarChartMonitors;
