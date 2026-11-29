@@ -14,7 +14,8 @@ user-invocable: true
 ## Where Tests Go
 
 simulator has no test framework. Write every test in the sibling Playwright project:
-`../ui-automation-testing` (`/home/zivgl/projects/hkube/ui-automation-testing`).
+`../ui-automation-testing` (usually `~/projects/hkube/ui-automation-testing`).
+If it is not found there, ask the developer where the ui-automation-testing project is located.
 
 ## Steps
 
