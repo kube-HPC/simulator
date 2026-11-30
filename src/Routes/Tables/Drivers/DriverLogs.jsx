@@ -24,7 +24,9 @@ const DriverLogs = ({ driverId, podName }) => {
 
   return (
     logsItems?.length > 0 && (
-      <CardOverflow styles={{ body: { height: '20em' } }}>
+      <CardOverflow
+        data-testid="driver-logs"
+        styles={{ body: { height: '20em' } }}>
         <LogsViewer dataSource={logsItems} id={driverId} />
       </CardOverflow>
     )

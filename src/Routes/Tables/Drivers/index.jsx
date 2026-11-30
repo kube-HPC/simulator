@@ -51,12 +51,12 @@ const DriversTable = () => {
     expanded ? (
       <DownOutlined
         onClick={e => onExpand(record, e)}
-        data-testid="versions-table-expandable"
+        data-testid="drivers-table-expandable"
       />
     ) : (
       <RightOutlined
         onClick={e => onExpand(record, e)}
-        data-testid="versions-table-expandable"
+        data-testid="drivers-table-expandable"
       />
     );
 
