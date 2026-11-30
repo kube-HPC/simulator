@@ -101,12 +101,12 @@ const Builds = ({ builds = [], isOpenFirstLog = false }) => {
     expanded ? (
       <DownOutlined
         onClick={e => onExpand(record, e)}
-        data-testid="versions-table-expandable"
+        data-testid="builds-table-expandable"
       />
     ) : (
       <RightOutlined
         onClick={e => onExpand(record, e)}
-        data-testid="versions-table-expandable"
+        data-testid="builds-table-expandable"
       />
     );
   return (

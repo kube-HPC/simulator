@@ -14,9 +14,9 @@ const ExpandIcon = ({ expanded, onExpand, record }) => (
   <Icon
     type={
       expanded ? (
-        <DownOutlined data-testid="versions-table-expandable" />
+        <DownOutlined data-testid="table-expandable" />
       ) : (
-        <RightOutlined data-testid="versions-table-expandable" />
+        <RightOutlined data-testid="table-expandable" />
       )
     }
     onClick={e => onExpand(record, e)}
