@@ -31,12 +31,12 @@ const expandIcon = ({ expanded, onExpand, record }) =>
   expanded ? (
     <DownOutlined
       onClick={e => onExpand(record, e)}
-      data-testid="versions-table-expandable"
+      data-testid="workers-table-expandable"
     />
   ) : (
     <RightOutlined
       onClick={e => onExpand(record, e)}
-      data-testid="versions-table-expandable"
+      data-testid="workers-table-expandable"
     />
   );
 
