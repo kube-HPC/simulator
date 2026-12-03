@@ -13,9 +13,17 @@ import PropTypes from 'prop-types';
 import Cron from 'react-js-cron';
 import 'react-js-cron/dist/styles.css';
 import { FlexBox } from 'components/common';
-import { ArrowUpOutlined, ArrowDownOutlined } from '@ant-design/icons';
+import {
+  ArrowUpOutlined,
+  ArrowDownOutlined,
+  CloseOutlined,
+} from '@ant-design/icons';
 
 const { Text } = Typography;
+
+const renderModalWithTestId = node => (
+  <div data-testid="cron-wizard-modal">{node}</div>
+);
 
 const CronModel = ({
   isShowModalExternal = undefined,
@@ -60,18 +68,26 @@ const CronModel = ({
   return (
     <>
       {isShowModalExternal === undefined && (
-        <Button type="primary" onClick={showModal}>
+        <Button
+          type="primary"
+          onClick={showModal}
+          data-testid="cron-wizard-open-button">
           Cron Wizrd
         </Button>
       )}
       <Modal
         destroyOnHidden
+        modalRender={renderModalWithTestId}
+        okButtonProps={{ 'data-testid': 'cron-wizard-ok' }}
+        cancelButtonProps={{ 'data-testid': 'cron-wizard-cancel' }}
+        closeIcon={<CloseOutlined data-testid="cron-wizard-close" />}
         title={
           <>
-            <Text>Schedule Wizard </Text>
+            <Text data-testid="cron-wizard-title">Schedule Wizard </Text>
             {cronIsEnabled !== undefined && (
               <Tooltip title={`Toggle cron ${cronIsEnabled ? 'off' : 'on'}`}>
                 <Switch
+                  data-testid="cron-wizard-toggle"
                   size="small"
                   checked={cronIsEnabled}
                   loading={switchLoading}
@@ -88,6 +104,7 @@ const CronModel = ({
         <FlexBox.Auto justify="flex-start">
           <Text>Cron : </Text>
           <Input
+            data-testid="cron-wizard-input"
             ref={inputCronRef}
             onBlur={event => {
               setCronValue(event.target.value);
@@ -104,9 +121,17 @@ const CronModel = ({
           <ArrowDownOutlined />
         </Divider>
 
-        <Cron value={valueCron} setValue={customSetValue} onError={onError} />
+        <div data-testid="cron-wizard-builder">
+          <Cron value={valueCron} setValue={customSetValue} onError={onError} />
+        </div>
 
-        {error?.description && <Alert title={error.description} type="error" />}
+        {error?.description && (
+          <Alert
+            data-testid="cron-wizard-error"
+            title={error.description}
+            type="error"
+          />
+        )}
       </Modal>
     </>
   );

@@ -151,9 +151,10 @@ const PipelineCron = ({ pipeline }) => {
   };
 
   return (
-    <FlexBox.Auto justify="start">
+    <FlexBox.Auto justify="start" data-testid="pipeline-cron-cell">
       <Tooltip title={`Toggle cron ${cronIsEnabled ? 'Off' : 'On'}`}>
         <Switch
+          data-testid="pipeline-cron-toggle"
           size="small"
           checked={cronIsEnabled}
           loading={loading}
@@ -162,7 +163,13 @@ const PipelineCron = ({ pipeline }) => {
       </Tooltip>
 
       <Popover content={renderTooltip} trigger="hover">
-        {cronIsEnabled ? renderTime : <Text disabled>Cron {value}</Text>}
+        {cronIsEnabled ? (
+          <span data-testid="pipeline-cron-next">{renderTime}</span>
+        ) : (
+          <Text disabled data-testid="pipeline-cron-pattern">
+            Cron {value}
+          </Text>
+        )}
 
         {/* <Input.Search
           style={inputWidth}
@@ -181,7 +188,11 @@ const PipelineCron = ({ pipeline }) => {
       <CronButtonsContainer>
         <Space.Compact className={USER_GUIDE.TABLE_JOB.ACTIONS_SELECT}>
           <Tooltip title="Edit cron">
-            <EditFilled style={iconSize} onClick={openPopupWizard} />
+            <EditFilled
+              data-testid="pipeline-cron-edit"
+              style={iconSize}
+              onClick={openPopupWizard}
+            />
           </Tooltip>
         </Space.Compact>
       </CronButtonsContainer>
