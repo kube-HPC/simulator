@@ -145,6 +145,7 @@ const useInputField = (antFields, onRemove, inputRef, selectWidth) => {
             srcValue.toLowerCase().includes('flowinput')
           ) {
             setIsValid(true);
+            antFields.onChange(`${selectBefore}${srcValue}`);
 
             isOneValid = true;
           } else if (
