@@ -106,7 +106,14 @@ const Wizard = ({
     () =>
       initStepNames.map(name => ({
         key: `steps-${name}`,
-        title: name,
+        title: (
+          <span
+            data-testid={`add-pipeline-wizard-step-${name
+              .toLowerCase()
+              .replace(/\s+/g, '-')}`}>
+            {name}
+          </span>
+        ),
       })),
     [initStepNames]
   );
@@ -266,8 +273,10 @@ const Wizard = ({
                     </ContenerGraph>
                   </Splitter.Panel>
                   <Splitter.Panel>
-                    <ContenerJsonButton>
-                      <ButtonSticky onClick={handleToggle}>
+                    <ContenerJsonButton data-testid="add-pipeline-wizard-json-preview">
+                      <ButtonSticky
+                        data-testid="add-pipeline-wizard-text-editor-button"
+                        onClick={handleToggle}>
                         Text editor
                       </ButtonSticky>
                       <JsonView
@@ -284,13 +293,19 @@ const Wizard = ({
       </Body>
 
       <BottomPanel>
-        <PanelButton disabled={stepIdx === 0} onClick={onPrevious}>
+        <PanelButton
+          data-testid="add-pipeline-wizard-back-button"
+          disabled={stepIdx === 0}
+          onClick={onPrevious}>
           <LeftOutlined />
           Back
         </PanelButton>
 
         {!isRunPipeline && (
-          <PanelButton type="dashed" onClick={wizardClear}>
+          <PanelButton
+            data-testid="add-pipeline-wizard-reset-button"
+            type="dashed"
+            onClick={wizardClear}>
             Reset
           </PanelButton>
         )}
@@ -298,6 +313,11 @@ const Wizard = ({
         <RightAlignedBox>
           {(!isRunPipeline || (isRunPipeline && !isLastStep)) && (
             <Button
+              data-testid={
+                isLastStep
+                  ? 'add-pipeline-wizard-submit-button'
+                  : 'add-pipeline-wizard-next-button'
+              }
               type={isLastStep ? 'primary' : 'default'}
               onClick={!isLastStep ? onNext : handleSubmit}
               form="create-pipeline"
@@ -309,6 +329,7 @@ const Wizard = ({
 
           {isRunPipeline && (
             <ButtonRun
+              data-testid="add-pipeline-wizard-run-button"
               type="primary"
               onClick={handleSubmit}
               form="create-pipeline"

@@ -277,6 +277,7 @@ const Nodes = ({ style }) => {
                     return (
                       <NodeSelectRadioButton
                         key={`node-radio-${id}`}
+                        data-testid={`add-pipeline-nodes-list-item-${id}`}
                         value={id}>
                         <TagByName
                           $tagColor={NODE_KINDS_COLOR[kindName]}

@@ -219,6 +219,7 @@ const StreamingFlowKeyValue = ({
                     titleKeyboard={titleKeyboard}
                     keyboardView={keyboardView}
                     indexKey={key}
+                    testId={`${testIdPrefix}-value-${name}`}
                     width="27vw"
                     row={4}
                   />
