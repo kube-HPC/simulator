@@ -99,7 +99,10 @@ const Editor = ({
 
   return (
     <>
-      <Card style={{ flex: 1 }} styles={{ body: { height: '100%' } }}>
+      <Card
+        data-testid="add-pipeline-editor-json"
+        style={{ flex: 1 }}
+        styles={{ body: { height: '100%' } }}>
         <JsonEditor
           value={innerState}
           onChange={setInnerState}
@@ -109,11 +112,15 @@ const Editor = ({
       <BottomPanel style={{ marginBottom: 0 }}>
         <PanelButton
           key="back-to-wizard"
+          data-testid="add-pipeline-editor-back-to-wizard-button"
           onClick={() => setValuesItemsState(true)}>
           Back to wizard
         </PanelButton>
         {!isRunPipeline && (
-          <PanelButton key="reset" onClick={onDefault}>
+          <PanelButton
+            key="reset"
+            data-testid="add-pipeline-editor-reset-button"
+            onClick={onDefault}>
             Reset
           </PanelButton>
         )}
@@ -121,6 +128,7 @@ const Editor = ({
           <RightAlignedButton
             ref={submitButtonRef}
             key="Submit"
+            data-testid="add-pipeline-editor-submit-button"
             type="primary"
             onClick={onEditorSubmit}
             form="add-pipeline"

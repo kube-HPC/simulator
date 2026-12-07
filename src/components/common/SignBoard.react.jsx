@@ -22,6 +22,7 @@ const SignBoard = ({
   row,
   nameRef,
   restField,
+  testId = undefined,
 }) => {
   const { TextArea } = Input;
   const inputRef = useRef(null);
@@ -146,6 +147,7 @@ const SignBoard = ({
               placeholder={placeholder}
               autoComplete="off"
               onKeyUp={setPosition}
+              data-testid={testId}
             />
           ) : (
             <TextArea
@@ -156,6 +158,7 @@ const SignBoard = ({
               onKeyUp={setPosition}
               rows={row}
               autoComplete="off"
+              data-testid={testId}
             />
           )}
         </Form.Item>
@@ -192,6 +195,7 @@ SignBoard.propTypes = {
   restField: PropTypes.object.isRequired,
   // eslint-disable-next-line
   nameRef: PropTypes.arrayOf(PropTypes.string).isRequired,
+  testId: PropTypes.string,
 };
 
 export default SignBoard;
