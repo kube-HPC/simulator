@@ -162,7 +162,10 @@ const AlgorithmJsonEditor = ({
 
   return (
     <>
-      <Card style={{ flex: 1 }} styles={{ body: { height: '100%' } }}>
+      <Card
+        data-testid="add-algorithm-json-editor"
+        style={{ flex: 1 }}
+        styles={{ body: { height: '100%' } }}>
         <JsonEditor
           value={editorJsonValue}
           onChange={setEditorJsonValue}
@@ -180,7 +183,10 @@ const AlgorithmJsonEditor = ({
         </Card>
       )}
       <BottomPanel>
-        <PanelButton key="back-to-form" onClick={toggleEditor}>
+        <PanelButton
+          key="back-to-form"
+          data-testid="add-algorithm-json-back-to-form-button"
+          onClick={toggleEditor}>
           Back to form
         </PanelButton>
         {isEdit && (
@@ -200,6 +206,7 @@ const AlgorithmJsonEditor = ({
           )}
           <RightAlignedButton
             key="Submit"
+            data-testid="add-algorithm-json-submit-button"
             type="primary"
             onClick={onEditorSubmit}>
             Submit

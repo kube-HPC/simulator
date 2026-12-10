@@ -90,6 +90,7 @@ const insertRadioButtons = (buildTypes, selectedKey, isEdit) =>
     <Radio.Button
       key={key}
       value={key}
+      data-testid={`add-algorithm-source-type-${key}`}
       disabled={isEdit && key !== selectedKey}>
       {toReadableBuildType(key)}
     </Radio.Button>
@@ -614,7 +615,9 @@ const AddAlgorithmForm = ({
             </Card>
           </FlexBox.Item>
         </FlexItemVolumes>
-        <Collapsible title={MAIN.DIVIDER.RESOURCES}>
+        <Collapsible
+          title={MAIN.DIVIDER.RESOURCES}
+          dataTestId="add-algorithm-resources-collapse">
           <Form.Item name={splitByDot(MAIN.CPU.field)} label={MAIN.CPU.label}>
             <InputNumber min={0.1} data-testid="add-algorithm-main-cpu-input" />
           </Form.Item>
@@ -633,6 +636,7 @@ const AddAlgorithmForm = ({
           </Form.Item>
         </Collapsible>
         <Collapsible
+          dataTestId="add-algorithm-gpu-manager-collapse"
           title={
             <>
               {MAIN.DIVIDER.GPUMANAGER}
@@ -768,6 +772,7 @@ const AddAlgorithmForm = ({
         </Collapsible>
         <Collapsible
           title="Environment Variable"
+          dataTestId="add-algorithm-env-collapse"
           expanded={isErrorEnvironmentVariable}
           onChange={val => setIsErrorEnvironmentVariable(val)}>
           <Form.Item label="Worker">
@@ -797,6 +802,7 @@ const AddAlgorithmForm = ({
               <HelpSiteLink link="/learn/sidecars/#what-is-a-sidecar" />{' '}
             </>
           }
+          dataTestId="add-algorithm-sidecar-collapse"
           onChange={val => setIsErrorSideCar(val)}
           expanded={isErrorSideCar}>
           <SideCarForm
@@ -806,6 +812,7 @@ const AddAlgorithmForm = ({
         </Collapsible>
         <Collapsible
           title={MAIN.DIVIDER.ADVANCED}
+          dataTestId="add-algorithm-advanced-collapse"
           expanded={isAdvancedOpen}
           onChange={val => setIsAdvancedOpen(val)}>
           <Form.Item
@@ -844,7 +851,11 @@ const AddAlgorithmForm = ({
         </Collapsible>
       </ContenerForm>
       <BottomPanel>
-        <PanelButton onClick={onToggleToEditor}>Text editor</PanelButton>
+        <PanelButton
+          data-testid="add-algorithm-text-editor-button"
+          onClick={onToggleToEditor}>
+          Text editor
+        </PanelButton>
 
         <RightPanel>
           {isEdit && (
@@ -858,6 +869,7 @@ const AddAlgorithmForm = ({
           )}
 
           <RightAlignedButton
+            data-testid="add-algorithm-save-button"
             type="primary"
             htmlType="submit"
             loading={isSubmitLoading}
