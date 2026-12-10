@@ -41,7 +41,12 @@ const KeyValueForm = ({
                 }
               />
             </Form.Item>
-            <MinusCircleOutlined onClick={() => remove(name)} />
+            <MinusCircleOutlined
+              data-testid={
+                testIdPrefix ? `${testIdPrefix}-remove-${name}` : undefined
+              }
+              onClick={() => remove(name)}
+            />
           </Space>
         ))}
         <Form.Item>
