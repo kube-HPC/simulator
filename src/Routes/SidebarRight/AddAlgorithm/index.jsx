@@ -64,6 +64,7 @@ const AddAlgorithm = ({ algorithmValue = undefined }) => {
   const switchToJson = (formObj, type) => {
     const objJsonData = JSON.parse(editorJsonValue);
     objJsonData.name = formObj.main.name;
+    objJsonData.description = formObj.main.description;
 
     // sidecar to json ---------------------------------------------------------------
 
