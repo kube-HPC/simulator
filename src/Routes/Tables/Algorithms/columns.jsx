@@ -66,7 +66,7 @@ const Image = ({ value }) =>
 const Name = ({ value, data }) =>
   data?.unscheduledReason ? (
     <Tooltip title={data.unscheduledReason}>
-      <Typography style={{ color: 'red' }}>{value}</Typography>
+      <Typography.Text style={{ color: 'red' }}>{value}</Typography.Text>
     </Tooltip>
   ) : (
     <div>
