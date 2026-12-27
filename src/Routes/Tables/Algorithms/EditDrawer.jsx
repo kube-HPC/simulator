@@ -19,7 +19,7 @@ const EditDrawer = () => {
   const { setOff, isOn } = useToggle(true);
 
   const algorithmValue = useMemo(() => {
-    const { builds, auditTrail, ...rest } = activeAlgorithm || {};
+    const { builds, ...rest } = activeAlgorithm || {};
     return stringify(rest);
   }, [activeAlgorithm]);
 
