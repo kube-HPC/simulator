@@ -27,7 +27,8 @@ const hasKaiObject = kaiObject => {
   return Object.values(kaiObject).some(value => !isEmpty(value));
 };
 
-const hasGpu = json => Object.prototype.hasOwnProperty.call(json, 'gpu');
+const hasGpu = json =>
+  Object.prototype.hasOwnProperty.call(json, 'gpu') && json.gpu != null;
 
 const { BUILD_TYPES } = schema;
 const AlgorithmJsonEditor = ({
@@ -115,7 +116,13 @@ const AlgorithmJsonEditor = ({
       }
 
       payload.kaiObject.queue = payload.kaiObject.queue.trim();
-      delete payload.gpu;
+      if (isEdit) {
+        payload.gpu = null;
+      } else {
+        delete payload.gpu;
+      }
+    } else if (isEdit && (payload.kaiObject == null || hasGpu(payload))) {
+      payload.kaiObject = null;
     } else if (hasGpu(payload)) {
       delete payload.kaiObject;
     }
