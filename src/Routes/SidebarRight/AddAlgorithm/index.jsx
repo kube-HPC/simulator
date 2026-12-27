@@ -34,7 +34,7 @@ const hasKaiObject = kaiObject => {
 };
 
 const hasGpu = json =>
-  Object.prototype.hasOwnProperty.call(json, 'gpu') && json.gpu !== undefined;
+  Object.prototype.hasOwnProperty.call(json, 'gpu') && json.gpu != null;
 
 const AddAlgorithm = ({ algorithmValue = undefined }) => {
   // #region  Editor State

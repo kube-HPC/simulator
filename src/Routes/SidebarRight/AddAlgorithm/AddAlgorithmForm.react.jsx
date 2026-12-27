@@ -421,10 +421,18 @@ const AddAlgorithmForm = ({
                 memory: kaiObject.memory || formTemplate.main.kaiObject.memory,
               }),
         };
-        delete payload.gpu;
+        if (isEdit) {
+          payload.gpu = null;
+        } else {
+          delete payload.gpu;
+        }
       } else {
         payload.gpu = formObject.main.gpu;
-        delete payload.kaiObject;
+        if (isEdit) {
+          payload.kaiObject = null;
+        } else {
+          delete payload.kaiObject;
+        }
       }
 
       const formData = new FormData();
