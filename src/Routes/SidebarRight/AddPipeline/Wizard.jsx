@@ -166,8 +166,9 @@ const Wizard = ({
       resetKind(undefined);
     }
 
-    // Ensure valuesState is synchronized with initial form state
-    const currentFormValues = form.getFieldsValue();
+    // Ensure valuesState is synchronized with initial form state.
+    // Read the whole store (true): Form.List items (e.g. node inputs) aren't registered yet on mount.
+    const currentFormValues = form.getFieldsValue(true);
     if (currentFormValues && Object.keys(currentFormValues).length > 0) {
       setValuesState(currentFormValues);
     }
