@@ -90,7 +90,9 @@ const DataNode = styled.div`
           pointer-events:auto;
         }
 
+        .ant-select,
         .ant-select-selector,
+        .ant-input-number,
         .ant-switch-checked,
         .ant-radio-button-wrapper,
         .ant-input-affix-wrapper,input

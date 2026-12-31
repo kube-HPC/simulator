@@ -77,7 +77,12 @@ const StreamingFlows = ({ form, initialState }) => {
         />
       </Form.Item>
       {arrayListFlow.length > 1 && (
-        <Form.Item label="Default Flow" name={['streaming', 'defaultFlow']}>
+        <Form.Item
+          label="Default Flow"
+          name={['streaming', 'defaultFlow']}
+          getValueProps={value => ({
+            value: value && has(listFlow, value) ? value : '',
+          })}>
           <Select
             data-testid="add-pipeline-options-streaming-default-flow-select"
             style={smallSelectStyle}
